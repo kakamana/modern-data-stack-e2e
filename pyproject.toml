@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modern-dstack"
+version = "0.1.0"
+description = "Modern Data Stack E2E — Airbyte/dbt/Snowflake (prod) + DuckDB/pandas (notebook fallback)"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "duckdb>=1.0",
+  "pyarrow",
+  "matplotlib",
+  "seaborn",
+  "networkx",
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+  "joblib",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "httpx",
+  "ruff",
+  "jupyterlab",
+  "nbformat",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
